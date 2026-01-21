@@ -1,0 +1,266 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SB Workflow - OLED Glassmorphism Design System */
+
+@layer base {
+  :root {
+    /* Core backgrounds - OLED Black */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    /* Cards & surfaces with glass effect */
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary - Pure white accents */
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    /* Secondary - High contrast glass surfaces */
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 90%;
+
+    /* Muted elements */
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Accent - Crisp White Glow */
+    --accent: 0 0% 100%;
+    --accent-foreground: 0 0% 0%;
+
+    /* Destructive */
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & inputs */
+    --border: 0 0% 15%;
+    --input: 0 0% 10%;
+    --ring: 0 0% 100%;
+
+    --radius: 0.5rem;
+
+    /* Glass properties - OLED Optimized (Default) */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-bg-hover: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-border-hover: rgba(255, 255, 255, 0.2);
+    --glass-blur: 10px;
+    --glass-saturate: 100%;
+    
+    /* Glow effects */
+    --glow-primary: 0 0 20px rgba(255, 255, 255, 0.2);
+    --glow-accent: 0 0 30px rgba(255, 255, 255, 0.3);
+    --glow-verified: 0 0 15px rgba(255, 255, 255, 0.5);
+
+    /* Sidebar - glass panel */
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 0% 100%;
+  }
+
+  /* Apple Glass Theme */
+  .theme-apple {
+    --background: 210 20% 98%; /* Light gray/blue tint */
+    --foreground: 0 0% 0%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    
+    --primary: 210 100% 50%; /* iOS Blue */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 210 20% 20%;
+    
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 10% 40%;
+    
+    --accent: 210 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --border: 210 10% 90%;
+    --input: 210 10% 90%;
+    
+    /* Apple Glass Specifics */
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-bg-hover: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-border-hover: rgba(255, 255, 255, 0.6);
+    --glass-blur: 20px;
+    --glass-saturate: 180%;
+  }
+
+  /* Midnight / Cyberpunk Theme */
+  .theme-midnight {
+    --background: 220 40% 5%; /* Deep Blue Black */
+    --foreground: 210 20% 98%;
+    
+    --card: 220 40% 8%;
+    --card-foreground: 210 20% 98%;
+    
+    --primary: 260 100% 70%; /* Purple */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 40% 12%;
+    --secondary-foreground: 210 20% 90%;
+    
+    --glass-bg: rgba(15, 23, 42, 0.4);
+    --glass-border: rgba(139, 92, 246, 0.3);
+    --glass-blur: 15px;
+    --glass-saturate: 120%;
+  }
+
+  .dark {
+    /* Dark mode is default - same values */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 100%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 15%;
+    --input: 0 0% 10%;
+    --ring: 0 0% 100%;
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 0% 100%;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-[var(--glass-bg)] border-[var(--glass-border)] shadow-lg transition-all duration-300;
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border-width: 1px;
+    border-style: solid;
+  }
+  
+  .glass-card {
+    @apply bg-[var(--glass-bg)] border-[var(--glass-border)] shadow-xl transition-all duration-300;
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border-width: 1px;
+    border-style: solid;
+  }
+  
+  .glass:hover, .glass-card:hover {
+    background-color: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+  }
+
+  .glass-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .glass-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full animate-[shimmer_2s_infinite];
+  }
+
+  /* 3D Effects */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .preserve-3d, .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+
+  .rotate-x-1 {
+    transform: rotateX(1deg);
+  }
+  
+  .rotate-x-2 {
+    transform: rotateX(2deg);
+  }
+
+  .hover-tilt {
+    transition: transform 0.3s ease;
+  }
+  
+  .hover-tilt:hover {
+    transform: perspective(1000px) rotateX(2deg) rotateY(2deg) scale3d(1.02, 1.02, 1.02);
+  }
+
+  .float-3d {
+    animation: float-3d 6s ease-in-out infinite;
+  }
+
+  @keyframes float-3d {
+    0%, 100% { transform: translateY(0) rotateX(0); }
+    50% { transform: translateY(-20px) rotateX(5deg); }
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  }
+
+  .glow-box {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-500;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Subtle noise texture overlay - only for dark/oled themes */
+  body:not(.theme-apple)::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.015;
+    pointer-events: none;
+    z-index: 9999;
+  }
+}
+
+@layer components {
+  /* Legacy class support if needed, but utility class takes precedence */
+}
